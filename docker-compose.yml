@@ -1,0 +1,26 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    ports:
+      - "5001:5001"
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: "test@123"
+      MYSQL_DATABASE: "loginapp"
+
+    ports:
+      - "3307:3306"
+
+    volumes:
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql
