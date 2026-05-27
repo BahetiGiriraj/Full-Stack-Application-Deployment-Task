@@ -1,26 +1,49 @@
 services:
-  frontend:
-    build: ./frontend
+
+  mysql:
+
+    image: mysql:8
+
+    container_name: login-mysql
+
+    restart: always
+
+    environment:
+      MYSQL_ROOT_PASSWORD: password123
+      MYSQL_DATABASE: loginapp
+
     ports:
-      - "3000:3000"
-    depends_on:
-      - backend
+      - "3308:3306"
+
+    volumes:
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+
 
   backend:
+
     build: ./backend
+
+    container_name: login-backend
+
+    restart: always
+
     ports:
       - "5001:5001"
+
     depends_on:
       - mysql
 
-  mysql:
-    image: mysql:8
-    environment:
-      MYSQL_ROOT_PASSWORD: "test@123"
-      MYSQL_DATABASE: "loginapp"
+
+  frontend:
+
+    build: ./frontend
+
+    container_name: login-frontend
+
+    restart: always
 
     ports:
-      - "3307:3306"
+      - "5173:5173"
 
-    volumes:
-      - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql
+    depends_on:
+      - backend
